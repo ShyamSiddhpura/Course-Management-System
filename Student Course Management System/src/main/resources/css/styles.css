@@ -1,0 +1,122 @@
+/* Base Colors */
+* {
+    -primary-navy: #002147;
+    -accent-orange: #F37021;
+    -neutral-slate: #708090;
+    -bg-white: #FCFCFC;
+    
+    /* Special Axis */
+    -developer-red: #B22222;
+    -charcoal-sidebar: #2C3E50;
+    -special-axis-bg: #1A1A1A;
+}
+
+/* Global Root */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Helvetica, sans-serif;
+    -fx-background-color: -bg-white;
+}
+
+/* Common drop shadow styling */
+.drop-shadow {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);
+}
+
+/* Modern Buttons */
+.button {
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+}
+
+.button-primary {
+    -fx-background-color: -primary-navy;
+}
+.button-primary:hover {
+    -fx-background-color: derive(-primary-navy, 20%);
+}
+
+.button-accent {
+    -fx-background-color: -accent-orange;
+}
+.button-accent:hover {
+    -fx-background-color: derive(-accent-orange, 20%);
+}
+
+/* TextField Styling */
+.text-field, .password-field {
+    -fx-background-radius: 5px;
+    -fx-padding: 8px;
+    -fx-border-color: -neutral-slate;
+    -fx-border-radius: 5px;
+    -fx-background-color: white;
+}
+
+/* Login Screen specific */
+.login-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    /* Drop shadow applied in FXML via style class */
+    -fx-padding: 40px;
+}
+
+/* Toggle Switch placeholder styling (Using radio buttons as toggle here for simplicity) */
+.toggle-switch {
+    -fx-font-size: 14px;
+}
+
+/* Admin Dashboard Specific */
+.sidebar {
+    -fx-background-color: -charcoal-sidebar;
+    -fx-padding: 20px 10px;
+}
+.sidebar .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -bg-white;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 15px;
+    -fx-font-size: 16px;
+    -fx-background-radius: 5px;
+}
+.sidebar .button:hover {
+    -fx-background-color: derive(-charcoal-sidebar, 20%);
+}
+
+.dashboard-main {
+    -fx-background-color: -bg-white;
+    -fx-padding: 20px;
+}
+
+/* TableView Styling */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: -neutral-slate;
+    -fx-border-radius: 5px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);
+}
+.table-view .column-header-background {
+    -fx-background-color: -primary-navy;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+/* Red highlight for attendance < 75% */
+.table-row-cell:low-attendance {
+    -fx-background-color: #ffe6e6;
+}
+
+/* Dialog Theme for Warning */
+.warning-dialog {
+    -fx-background-color: #fff3cd;
+    -fx-border-color: #ffeeba;
+}
+.warning-dialog .header-panel {
+    -fx-background-color: -developer-red;
+}
+.warning-dialog .header-panel .label {
+    -fx-text-fill: white;
+}

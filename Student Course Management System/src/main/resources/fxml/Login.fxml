@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane fx:id="rootPane" prefHeight="600.0" prefWidth="800.0" 
+           stylesheets="@../css/styles.css" 
+           xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="com.ckpcet.scms.controller.LoginController"
+           style="-fx-background-color: linear-gradient(to bottom right, #f0f4f8, #d9e2ec);">
+    
+    <VBox alignment="CENTER">
+        <VBox fx:id="loginCard" alignment="CENTER" maxWidth="400.0" spacing="20.0" styleClass="login-card, drop-shadow">
+            
+            <Label text="CKPCET Portal" textFill="#002147">
+                <font>
+                    <Font name="System Bold" size="28.0" />
+                </font>
+            </Label>
+            
+            <Label text="Student Course Management System" textFill="#708090">
+                <font>
+                    <Font size="14.0" />
+                </font>
+            </Label>
+
+            <HBox alignment="CENTER" spacing="15.0" style="-fx-padding: 10 0 20 0;">
+                <RadioButton fx:id="rbStudent" text="Student" selected="true" styleClass="toggle-switch">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="loginModeGroup" />
+                    </toggleGroup>
+                </RadioButton>
+                <RadioButton fx:id="rbAdmin" text="Admin" toggleGroup="$loginModeGroup" styleClass="toggle-switch"/>
+            </HBox>
+
+            <VBox fx:id="credentialsBox" spacing="15.0" VBox.vgrow="NEVER" opacity="0.0" visible="false">
+                <Label text="Secure Special Axis Access" textFill="#B22222" style="-fx-font-weight: bold; -fx-font-size: 12px;" />
+                <TextField fx:id="txtUsername" promptText="Username" />
+                <PasswordField fx:id="txtPassword" promptText="Password" />
+            </VBox>
+
+            <Button fx:id="btnLogin" text="Enter Portal" onAction="#handleLogin" prefWidth="300.0" styleClass="button, button-primary" />
+            
+            <Label fx:id="lblError" textFill="#B22222" wrapText="true" textAlignment="CENTER"/>
+        </VBox>
+    </VBox>
+</StackPane>

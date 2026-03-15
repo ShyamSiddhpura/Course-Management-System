@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="700.0" prefWidth="1000.0" 
+            stylesheets="@../css/styles.css" 
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.ckpcet.scms.controller.AdminDashboardController">
+    
+    <!-- Sidebar -->
+    <left>
+        <VBox fx:id="sidebar" prefWidth="250.0" spacing="15.0" styleClass="sidebar, drop-shadow">
+            <Label text="MASTER CONTROLLER" textFill="WHITE" style="-fx-font-weight: bold; -fx-padding: 0 0 20 0;">
+                <font>
+                    <Font size="18.0" />
+                </font>
+            </Label>
+            
+            <Button text="Student Directory" prefWidth="230.0" />
+            <Button text="Course Catalog" prefWidth="230.0" />
+            <Button text="Enrollment Rules" prefWidth="230.0" />
+            
+            <Region VBox.vgrow="ALWAYS" />
+            
+            <Button text="Generator Settings" onAction="#handleRefreshData" prefWidth="230.0" style="-fx-text-fill: #F37021;" />
+            <Button text="Logout" onAction="#handleLogout" prefWidth="230.0" style="-fx-text-fill: #FCFCFC;" />
+        </VBox>
+    </left>
+
+    <!-- Main Content Area -->
+    <center>
+        <VBox spacing="20.0" styleClass="dashboard-main">
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+                <Button fx:id="btnToggleSidebar" text="☰" onAction="#handleToggleSidebar" styleClass="button, button-primary" />
+                <Label text="Student Directory" textFill="#002147">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+            </HBox>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button text="Add New Student" styleClass="button, button-accent" onAction="#handleAddStudent"/>
+                <Button text="Enroll in Course" styleClass="button, button-primary" onAction="#handleEnrollCourse"/>
+                <Label text="(Select a student to manage)" textFill="#708090"/>
+            </HBox>
+
+            <!-- TableView -->
+            <TableView fx:id="studentTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colEnrollment" text="Enrollment No" prefWidth="120.0" />
+                    <TableColumn fx:id="colRoll" text="Roll No" prefWidth="100.0" />
+                    <TableColumn fx:id="colName" text="Student Name" prefWidth="200.0" />
+                    <TableColumn fx:id="colCategory" text="Category" prefWidth="100.0" />
+                    <TableColumn fx:id="colAttendance" text="Attendance (%)" prefWidth="120.0" />
+                    <TableColumn fx:id="colAvgMarks" text="Avg Marks" prefWidth="100.0" />
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+</BorderPane>

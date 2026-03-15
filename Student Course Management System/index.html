@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CKPCET Portal - Web App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated background layers -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    
+    <!-- 1. Login View -->
+    <div id="login-view" class="view-container active fade-transition">
+        <div class="login-card glass-panel premium-shadow">
+            <h1 class="brand-text">CKPCET Portal</h1>
+            <p class="subtitle">Student Course Management System</p>
+            
+            <div class="toggle-container">
+                <label class="toggle-label">
+                    <input type="radio" name="loginMode" value="student" checked onchange="toggleLoginMode()">
+                    Student
+                </label>
+                <label class="toggle-label">
+                    <input type="radio" name="loginMode" value="admin" onchange="toggleLoginMode()">
+                    Admin
+                </label>
+            </div>
+
+            <div id="admin-credentials" class="credentials-box hidden">
+                <p class="special-axis-text">Secure Special Axis Access</p>
+                <input type="text" id="username" placeholder="Username" class="input-field">
+                <input type="password" id="password" placeholder="Password" class="input-field">
+            </div>
+
+            <button onclick="handleLogin()" class="btn btn-primary w-100 mt-20" id="login-btn">Enter as Guest</button>
+            <p id="login-error" class="error-text"></p>
+        </div>
+    </div>
+
+    <!-- 2. Admin Master Controller View -->
+    <div id="admin-view" class="view-container hidden fade-transition">
+        
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar premium-shadow slide-transition">
+            <h2 class="sidebar-title">MASTER CONTROLLER</h2>
+            <button class="sidebar-btn active" id="btn-nav-directory" onclick="switchTab('directory')">Student Directory</button>
+            <button class="sidebar-btn" id="btn-nav-catalog" onclick="switchTab('catalog')">Course Catalog</button>
+            <button class="sidebar-btn" id="btn-nav-rules" onclick="switchTab('rules')">Enrollment Rules</button>
+            <div class="spacer"></div>
+            <button class="sidebar-btn accent-text" onclick="refreshData()">Generator Settings</button>
+            <button class="sidebar-btn white-text" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header-row">
+                <button onclick="toggleSidebar()" class="btn btn-primary icon-btn">☰</button>
+                <h1 class="brand-text" id="main-title">Student Directory</h1>
+            </div>
+
+            <!-- Tab: Student Directory -->
+            <div id="tab-directory" class="tab-content active view-container-col">
+                <!-- Primary Control Bar -->
+                <div class="action-row">
+                    <button class="btn btn-primary" onclick="openEnrollmentModal()">Enroll in Course</button>
+                    <div class="spacer"></div>
+                    <button class="btn btn-accent" onclick="showAddStudent()">New Student</button>
+                </div>
+
+                <div class="table-container premium-shadow">
+                    <table id="student-table">
+                        <thead>
+                            <tr>
+                                <th>Enrollment No</th>
+                                <th>Roll No</th>
+                                <th>Student Name</th>
+                                <th>Category</th>
+                                <th>Attendance (%)</th>
+                                <th>Avg Marks</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-tbody">
+                            <!-- Data will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab: Course Catalog -->
+            <div id="tab-catalog" class="tab-content hidden view-container-col" style="flex-grow: 1;">
+                <div class="course-grid" id="course-grid">
+                    <!-- Data will be injected here -->
+                </div>
+            </div>
+            
+            <!-- Tab: Rules -->
+            <div id="tab-rules" class="tab-content hidden view-container-col">
+                <div class="rules-card glass-panel premium-shadow fade-in" style="margin-bottom: 20px;">
+                    <h2 style="color: var(--primary-navy); border-bottom: 2px solid var(--accent-orange); padding-bottom: 10px; margin-bottom: 20px;">Enrollment Rules & Statistics</h2>
+                    
+                    <p style="font-size: 16px; margin-bottom: 20px;">At CKPCET, we ensure our students are academically prepared for challenging courses.</p>
+                    
+                    <div style="display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <div class="rule-box glass-panel-light" style="flex: 1; padding: 20px; border-radius: 10px; border-left: 5px solid var(--primary-navy);">
+                            <h3 style="color: var(--primary-navy); margin-bottom: 10px;">Rule 1: Attendance Matters</h3>
+                            <p>Students must maintain at least <strong>75% attendance</strong> across all their currently enrolled courses to unlock Hard-tier classes.</p>
+                        </div>
+                        
+                        <div class="rule-box glass-panel-light" style="flex: 1; padding: 20px; border-radius: 10px; border-left: 5px solid #ffc107;">
+                            <h3 style="color: #856404; margin-bottom: 10px;">Rule 2: Academic Standing</h3>
+                            <p>An average mark of <strong>65% or above</strong> is required before taking on advanced Engineering or Math subjects.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Area -->
+                <div class="rules-card glass-panel premium-shadow fade-in">
+                    <h3 style="color: var(--primary-navy); margin-bottom: 15px;">Live College Statistics</h3>
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        
+                        <!-- Mini Chart 1 -->
+                        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.6); padding: 15px; border-radius: 10px;">
+                            <h4 style="margin-bottom: 10px; color: #555;">Overall Attendance Distribution</h4>
+                            <div class="stat-bar-container">
+                                <div class="stat-label">Excellent (>85%)</div>
+                                <div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-att-high" style="width: 0%; background: #2ecc71;"></div></div>
+                                
+                                <div class="stat-label mt-10">Average (75-85%)</div>
+                                <div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-att-mid" style="width: 0%; background: #f1c40f;"></div></div>
+                                
+                                <div class="stat-label mt-10">Poor (<75%)</div>
+                                <div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-att-low" style="width: 0%; background: var(--developer-red);"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Chart 2 -->
+                        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.6); padding: 15px; border-radius: 10px;">
+                            <h4 style="margin-bottom: 10px; color: #555;">Category Demographics</h4>
+                            <div class="stat-circle-container" id="category-stats-container">
+                                <!-- Donut segments mapped via JS -->
+                            </div>
+                            <div id="category-legend" style="margin-top: 15px; display: flex; flex-wrap:wrap; gap: 10px; font-size: 12px;"></div>
+                        </div>
+
+                        <!-- Mini Chart 3: Course Popularity -->
+                        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.6); padding: 15px; border-radius: 10px;">
+                            <h4 style="margin-bottom: 10px; color: #555;">Top 3 Most Enrolled Courses</h4>
+                            <div id="top-courses-stats" style="font-size: 13px; display: flex; flex-direction: column; gap: 8px;">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Mini Chart 4: Grade Distribution -->
+                        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.6); padding: 15px; border-radius: 10px; margin-top: 5px;">
+                            <h4 style="margin-bottom: 10px; color: #555;">Overall Grade Distribution</h4>
+                            <div class="stat-bar-container">
+                                <div class="stat-label">Distinction (>75%)</div>
+                                <div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-grade-high" style="width: 0%; background: #2ecc71;"></div></div>
+                                
+                                <div class="stat-label mt-10">First Class (60-75%)</div>
+                                <div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-grade-mid" style="width: 0%; background: #3498db;"></div></div>
+                                
+                                <div class="stat-label mt-10">Pass Class (<60%)</div>
+                                <div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-grade-low" style="width: 0%; background: #f39c12;"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Chart 5: Top Performing Course -->
+                        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.6); padding: 15px; border-radius: 10px; margin-top: 5px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px solid #2ecc71;">
+                            <h4 style="margin-bottom: 15px; color: #555; text-transform: uppercase; font-size: 11px; letter-spacing: 1px;">Top Performing Course</h4>
+                            <div id="best-course-name" style="font-size: 16px; font-weight: 800; color: var(--primary-navy); margin-bottom: 10px; text-align: center;">--</div>
+                            <div id="best-course-avg" style="font-size: 24px; font-weight: bold; color: #2ecc71;">--%</div>
+                            <div style="font-size: 11px; color: #888; margin-top: 5px;">Average Class Score</div>
+                        </div>
+
+                        <!-- Mini Chart 6: Lowest Performing Course -->
+                         <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.6); padding: 15px; border-radius: 10px; margin-top: 5px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px solid var(--developer-red);">
+                            <h4 style="margin-bottom: 15px; color: #555; text-transform: uppercase; font-size: 11px; letter-spacing: 1px;">Lowest Performing Course</h4>
+                            <div id="worst-course-name" style="font-size: 16px; font-weight: 800; color: var(--primary-navy); margin-bottom: 10px; text-align: center;">--</div>
+                            <div id="worst-course-avg" style="font-size: 24px; font-weight: bold; color: var(--developer-red);">--%</div>
+                            <div style="font-size: 11px; color: #888; margin-top: 5px;">Average Class Score</div>
+                        </div>
+
+                        <!-- Mini Chart 7: College Overview -->
+                        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.6); padding: 15px; border-radius: 10px; margin-top: 5px; display: flex; flex-direction: column; justify-content: space-around;">
+                            <h4 style="margin-bottom: 5px; color: #555;">College Overview Averages</h4>
+                            <div style="display:flex; justify-content:space-between; border-bottom: 1px solid #ccc; padding: 5px 0;">
+                                <span style="font-size: 13px; color: var(--neutral-slate);">Total Active Students</span>
+                                <span id="stat-total-students" style="font-weight: bold; color: var(--primary-navy);">--</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; border-bottom: 1px solid #ccc; padding: 5px 0;">
+                                <span style="font-size: 13px; color: var(--neutral-slate);">Avg College Marks</span>
+                                <span id="stat-avg-marks" style="font-weight: bold; color: var(--primary-navy);">--%</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; padding: 5px 0;">
+                                <span style="font-size: 13px; color: var(--neutral-slate);">Avg College Attendance</span>
+                                <span id="stat-avg-att" style="font-weight: bold; color: var(--primary-navy);">--%</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Chart 8: High Vacancy Courses -->
+                        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.6); padding: 15px; border-radius: 10px; margin-top: 5px;">
+                            <h4 style="margin-bottom: 10px; color: #555;">Highest Availability Courses</h4>
+                            <div id="high-vacancy-stats" style="font-size: 13px; display: flex; flex-direction: column; gap: 8px;">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Mini Chart 9: Toughness Guardrail Status -->
+                        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.6); padding: 15px; border-radius: 10px; margin-top: 5px;">
+                            <h4 style="margin-bottom: 10px; color: #555;">HARD Course Eligibility</h4>
+                            <div class="stat-bar-container">
+                                <div class="stat-label">Eligible (>75% Att & >65% Marks)</div>
+                                <div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-eligible-high" style="width: 0%; background: #2ecc71;"></div></div>
+                                
+                                <div class="stat-label mt-10">Restricted (Failing Guardrails)</div>
+                                <div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-eligible-low" style="width: 0%; background: var(--developer-red);"></div></div>
+                            </div>
+                            <div style="text-align: right; font-size: 11px; margin-top: 8px; color: #888;" id="stat-eligible-text">--% Students Eligible</div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Custom Warning Modal -->
+    <div id="warning-modal" class="modal-overlay hidden">
+        <div class="modal warning-theme premium-shadow slide-down">
+            <div class="modal-header">
+                <h3 id="modal-title">Prerequisite Warning</h3>
+            </div>
+            <div class="modal-body" id="warning-message">
+                <!-- Message injected here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary w-100" onclick="closeModal()">Review Requirements</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div id="add-student-modal" class="modal-overlay hidden">
+        <div class="modal glass-panel premium-shadow slide-down" style="width: 450px;">
+            <div class="modal-header" style="background: var(--primary-navy); color: white; display: flex; justify-content: space-between; align-items: center;">
+                <h3>Add New Student</h3>
+                <button onclick="closeAddStudentModal()" style="background: none; border: none; color: white; font-size: 20px; cursor: pointer;">&times;</button>
+            </div>
+            <div class="modal-body" style="display: flex; flex-direction: column; gap: 15px;">
+                <div>
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="new-name" class="input-field" placeholder="e.g. Aarav Patel">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label class="form-label">Roll No</label>
+                        <input type="text" id="new-roll" class="input-field" placeholder="CKP-26-XXX">
+                    </div>
+                    <div style="flex: 1;">
+                        <label class="form-label">Enrollment No</label>
+                        <input type="number" id="new-enroll" class="input-field" placeholder="2026...">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label class="form-label">Category</label>
+                        <select id="new-cat" class="input-field">
+                            <option>General</option>
+                            <option>SEBC</option>
+                            <option>SC</option>
+                            <option>ST</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <label class="form-label">Attendance (%)</label>
+                        <input type="number" id="new-att" class="input-field" placeholder="0-100" min="0" max="100">
+                    </div>
+                </div>
+                <!-- Marks Section -->
+                <div style="background: rgba(241, 245, 249, 0.6); padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <label class="form-label" style="text-align: center; margin-bottom: 10px;">Initial Foundation Marks (Out of 100)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <div style="flex: 1;">
+                            <label class="form-label" style="font-size: 11px;">Physics</label>
+                            <input type="number" id="new-phy" class="input-field" placeholder="e.g. 85" min="0" max="100">
+                        </div>
+                        <div style="flex: 1;">
+                            <label class="form-label" style="font-size: 11px;">Chemistry</label>
+                            <input type="number" id="new-chem" class="input-field" placeholder="e.g. 70" min="0" max="100">
+                        </div>
+                        <div style="flex: 1;">
+                            <label class="form-label" style="font-size: 11px;">Maths (I & II)</label>
+                            <input type="number" id="new-math" class="input-field" placeholder="e.g. 90" min="0" max="100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn" style="background: var(--neutral-slate); color: white;" onclick="closeAddStudentModal()">Cancel</button>
+                <button class="btn btn-accent" onclick="saveNewStudent()">Deploy Student</button>
+            </div>
+        </div>
+    </div>
+    <!-- Course Details Modal -->
+    <div id="course-modal" class="modal-overlay hidden">
+        <div class="modal premium-shadow slide-down" style="width: 500px;">
+            <div class="modal-header" style="background: var(--primary-navy); color: white; display: flex; justify-content: space-between; align-items: center;">
+                <h3 id="course-modal-title">Course Details</h3>
+                <button onclick="closeCourseModal()" style="background: none; border: none; color: white; font-size: 20px; cursor: pointer;">&times;</button>
+            </div>
+            <div class="modal-body" id="course-modal-body" style="font-size: 15px; max-height: 60vh; overflow-y: auto;">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Enrollment Selection Modal -->
+    <div id="enrollment-modal" class="modal-overlay hidden">
+        <div class="modal glass-panel premium-shadow slide-down" style="width: 450px;">
+            <div class="modal-header" style="background: var(--primary-navy); color: white; display: flex; justify-content: space-between; align-items: center;">
+                <h3>Enroll Student</h3>
+                <button onclick="closeEnrollmentModal()" style="background: none; border: none; color: white; font-size: 20px; cursor: pointer;">&times;</button>
+            </div>
+            <div class="modal-body" style="display: flex; flex-direction: column; gap: 15px;">
+                <p id="enrollment-student-name" style="font-weight: bold; color: var(--primary-navy);"></p>
+                <div>
+                    <label class="form-label">Select Course to Enroll In:</label>
+                    <select id="enrollment-course-select" class="input-field" style="width: 100%;">
+                        <!-- Options injected via JS -->
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn" style="background: var(--neutral-slate); color: white;" onclick="closeEnrollmentModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="proceedWithEnrollment()">Check Eligibility & Enroll</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
